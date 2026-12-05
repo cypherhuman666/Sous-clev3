@@ -1,8 +1,8 @@
 const C='souscle-v3-1',INB='souscle-inbox';
-const FILES=['./','index.html','app.js','recu.js','ocr.js','ia.js','style.css','manifest.json','icon-192.png','icon-512.png','pdf.min.mjs','pdf.worker.min.mjs'];
+const FILES=['./','index.html','app.js','recu.js','ocr.js','ia.js','packs.js','style.css','manifest.json','icon-192.png','icon-512.png','pdf.min.mjs','pdf.worker.min.mjs'];
 const scope=()=>self.registration.scope;
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==INB&&!/transformers|onnx/i.test(x)).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==INB&&x!=='souscle-vendor'&&!/transformers|onnx/i.test(x)).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 
 /* Réception d'un fichier partagé depuis une autre appli (Partager → Sous Clé). Rien ne quitte le téléphone :
    le fichier est mis de côté ici, puis chiffré et rangé par l'appli une fois le coffre déverrouillé. */

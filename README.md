@@ -13,17 +13,14 @@ Pas de compte, pas de serveur, pas de pistage. Application web installable (PWA)
 - Recherche intelligente, export des échéances (.ics), sauvegarde export/import
 
 ## Déploiement (GitHub Pages)
-1. Créer un dépôt public et y déposer **tous les fichiers à la racine** (y compris `outils/`)
+1. Créer un dépôt public et y déposer **tous les fichiers à la racine** 
 2. Settings → Pages → Branch `main` / `(root)` → Save
 3. Ouvrir `https://<utilisateur>.github.io/<dépôt>/` et « Ajouter à l'écran d'accueil »
 
-## Options à installer une fois (dossier `vendor/`)
-Ces fichiers sont trop gros pour être fournis directement. Ouvre `outils/installateur.html` dans Chrome (ordinateur) :
-1. **Pack OCR** (photos) → ZIP à décompresser → dossier `vendor/ocr/`
-2. **Pack IA** (moteur) → ZIP à décompresser → dossier `vendor/transformers/`
-
-Envoie le dossier `vendor` sur GitHub (« Add file → Upload files »). Si un fichier dépasse 25 Mo, utilise github.dev (touche `.` sur le dépôt).
-Ensuite : Réglages → choisir un modèle d'IA (≈ 0,8 à 1,8 Go) → Télécharger. Une case permet de le désinstaller.
+## Options (dans Réglages, un clic chacune)
+- **Lecture des photos** (≈ 20 Mo) : téléchargée une fois, désinstallable par une case.
+- **Assistant IA** : choisis un modèle (≈ 0,8 à 1,8 Go), télécharge-le une fois, désinstalle-le d'une case.
+Rien à ajouter à la main sur GitHub : l'appli télécharge ces modules elle-même.
 
 ## Limites connues
 - Le partage « vers Sous Clé » fonctionne sur Android (Chrome, appli installée). Sur iPhone, utiliser les boutons « + Ticket ou facture » / « Photographier ».

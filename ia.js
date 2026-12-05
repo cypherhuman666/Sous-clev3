@@ -16,15 +16,17 @@ export async function capacites(){const c={gpu:false,mem:navigator.deviceMemory|
  try{const e=await navigator.storage.estimate();c.libre=Math.round(((e.quota||0)-(e.usage||0))/1e6)}catch(e){}
  c.reco=c.gpu&&(c.mem===0||c.mem>=4)&&!c.ios?'q15gpu':c.gpu&&c.ios?'q15gpu':'q05cpu';
  if(!c.gpu&&!c.ios&&c.mem>=6)c.reco='q15cpu';return c}
-export async function moteurDispo(){try{return(await fetch('./vendor/transformers/transformers.js',{method:'HEAD'})).ok}catch(e){return false}}
+export const moteurDispo=async()=>(await import('./packs.js')).dispo('ia');
 async function lib(){if(T)return T;T=await import('./vendor/transformers/transformers.js');const e=T.env;
  e.allowLocalModels=false;e.allowRemoteModels=true;e.useBrowserCache=true;
  e.backends.onnx.wasm.wasmPaths=new URL('./vendor/transformers/',location.href).href;e.backends.onnx.wasm.numThreads=1;e.backends.onnx.wasm.proxy=false;return T}
 export async function installer(id,prog){const m=MODELS.find(x=>x.id===id);if(!m)throw new Error('Modèle inconnu');
  if(m.device==='webgpu'&&!(navigator.gpu&&await navigator.gpu.requestAdapter()))throw new Error("Ce téléphone n'a pas de WebGPU : choisis un modèle CPU.");
+ const P=await import('./packs.js');
+ if(!await P.dispo('ia')){await P.installer('ia',(p,f)=>prog&&prog(Math.round(p/10),'moteur · '+f))}
  const t=await lib(),f={};
  gen=await t.pipeline('text-generation',m.repo,{dtype:m.dtype,device:m.device,progress_callback:p=>{
-  if(p.file&&p.total){f[p.file]=[p.loaded||0,p.total];let l=0;for(const v of Object.values(f))l+=v[0];prog&&prog(Math.min(99,Math.round(l/(m.mo*1e6)*100)),p.file)}}});
+  if(p.file&&p.total){f[p.file]=[p.loaded||0,p.total];let l=0;for(const v of Object.values(f))l+=v[0];prog&&prog(10+Math.min(89,Math.round(l/(m.mo*1e6)*90)),p.file)}}});
  localStorage.setItem(KEY,JSON.stringify({id,at:Date.now()}));prog&&prog(100,'');return m}
 async function pret(){if(gen)return gen;const i=info();if(!i)throw new Error("L'IA n'est pas installée (Réglages).");
  const m=MODELS.find(x=>x.id===i.id),t=await lib();gen=await t.pipeline('text-generation',m.repo,{dtype:m.dtype,device:m.device});return gen}

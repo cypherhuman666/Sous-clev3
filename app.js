@@ -264,17 +264,17 @@ function propose(it,T,err){return new Promise(async res=>{const R=await recuMod(
  document.body.append(m)})}
 
 /* ---- IA locale (Réglages) ---- */
-async function iaPanel(){const el=$('#iap');if(!el)return;let I=null,mo=false;try{I=await iaMod();mo=await I.moteurDispo()}catch(e){}
- const o=await ocrMod().then(x=>x.dispo()).catch(()=>false);
- let h=`<div class="card ${o?'ok':'am'}"><b>Lecture des photos et scans</b><br><span class=mu>${o?'Activée : les photos de tickets sont lues sur ton téléphone.':'Pas installée. Ajoute le dossier vendor/ocr (voir README) : sinon les photos restent à saisir à la main.'}</span></div>`;
- if(!I||!mo){el.innerHTML=h+'<div class="card am"><b>Assistant IA</b><br><span class=mu>Moteur non installé (dossier vendor/transformers, voir README).</span></div>';return}
+async function iaPanel(){const el=$('#iap');if(!el)return;let I=null;try{I=await iaMod()}catch(e){}
+ const P=await import('./packs.js'),o=await P.dispo('ocr');
+ let h=o?`<div class="card ok"><b>Lecture des photos et scans : installée</b><label class=chk><input type=checkbox data-pk=ocr checked> Installée (décoche pour désinstaller, ~20 Mo)</label></div>`:`<div class="card am"><b>Lecture des photos et scans</b><br><span class=mu>Pas installée : les photos de tickets sont à saisir à la main. Téléchargement unique, environ 20 Mo.</span><div class=row><button class=pri data-a=pkinst>Installer la lecture des photos</button></div><p class=mu id=pkt></p></div>`;
+ if(!I){el.innerHTML=h;return}
  const cap=await I.capacites(),inst=I.info(),cur=localStorage.getItem('iam')||cap.reco;
  h+=`<h4>Assistant IA local</h4><p class=mu>Téléchargé une seule fois, puis 100 % sur ton téléphone. Prévois du Wi-Fi. Cet appareil : ${cap.gpu?'GPU compatible':'pas de GPU compatible'}${cap.mem?', ~'+cap.mem+' Go de mémoire':''}${cap.libre?', '+(cap.libre/1000).toFixed(1).replace('.',',')+' Go libres':''}.</p>`;
  if(inst){const m=I.MODELS.find(x=>x.id===inst.id);h+=`<div class="card ok"><b>IA installée : ${esc(m?m.nom:inst.id)}</b><label class=chk><input type=checkbox data-ia=keep checked> IA installée (décoche pour la désinstaller${m?' et libérer ~'+(m.mo/1000).toFixed(1).replace('.',',')+' Go':''})</label></div><div class=row><button class=pri data-a=assist>Ouvrir l'assistant</button></div>`}
  else h+=I.MODELS.map(x=>`<label class=chk><input type=radio name=iam value=${x.id}${x.id===cur?' checked':''}><span><b>${esc(x.nom)}</b> · ~${(x.mo/1000).toFixed(2).replace('.',',')} Go${x.id===cap.reco?' · <b>conseillé</b>':''}<br><span class=mu>${esc(x.note)}</span></span></label>`).join('')+'<div class=row><button class=pri data-a=iainst>Télécharger l\'IA</button></div><div class=pbar hidden><div id=iab></div></div><p class=mu id=iat></p><p class=mu>Les petits modèles se trompent parfois : l\'IA propose, c\'est toi qui valides.</p>';
  el.innerHTML=h}
 async function iaDesinstaller(){if(!confirm('Désinstaller l\'IA ? Elle sera supprimée du téléphone (il faudra la retélécharger pour la réutiliser).')){iaPanel();return}
- const I=await iaMod();await I.desinstaller();iaPanel()}
+ const I=await iaMod();await I.desinstaller();await(await import('./packs.js')).desinstaller('ia');iaPanel()}
 
 /* ---- assistant : réponses sûres d'abord, IA ensuite, toute action est à confirmer ---- */
 function actionOK(a){const D=/^\d{4}-\d{2}-\d{2}$/;if(!a||typeof a!=='object')return null;
@@ -304,6 +304,7 @@ function assist(){const m=document.createElement('div');m.className='modal';
  document.body.append(m)}
 
 Object.assign(act,{
+ pkinst:async()=>{const t=$('#pkt');if(!confirm('Télécharger la lecture des photos (environ 20 Mo) ? Utilise le Wi-Fi.'))return;try{await(await import('./packs.js')).installer('ocr',(p,f)=>{if(t)t.textContent=p+' % · '+f});iaPanel()}catch(x){if(t){t.className='err';t.textContent=x.message}}},
  recu:()=>$('#rcf').click(),photo:()=>$('#rcc').click(),
  inbox:async()=>{const L=await inboxItems();if(L.length)traiterFichiers(L)},
  assist,
@@ -324,6 +325,7 @@ document.addEventListener('change',async e=>{const t=e.target;
  if(t.id==='rcf'||t.id==='rcc'){const L=[...t.files];t.value='';if(L.length)traiterFichiers(L.map(f=>({name:f.name||'photo.jpg',type:f.type,blob:f})));return}
  if(t.name==='iam'){localStorage.setItem('iam',t.value);return}
  if(t.dataset.ia==='keep'&&!t.checked){iaDesinstaller();return}
+ if(t.dataset.pk&&!t.checked){if(confirm('Désinstaller la lecture des photos ?'))await(await import('./packs.js')).desinstaller('ocr');iaPanel();return}
  if(t.dataset.f){F[t.dataset.f]=t.value;F.n=30;$('#dl').innerHTML=dList();return}
  if(t.dataset.b!==undefined){bud()[t.dataset.b]=t.value;await save(bud());return}
  if(t.id==='cpdf'&&t.files[0]){const st=$('#xr');st.innerHTML='<p class=mu>Lecture du PDF…</p>';try{const tx=await pdfText(t.files[0]);if(tx.trim().length<50)throw new Error('ce PDF ne contient pas de texte (scan)');const h=house();h.text=tx;await save(h);$('#ct').value=tx;st.innerHTML='<p class=mu>PDF lu ('+tx.length+' caractères). Appuie sur « Vérifier mes biens ».</p>'}catch(x){st.innerHTML='<p class=err>Lecture impossible : '+esc(x.message)+'</p>'}t.value='';return}
