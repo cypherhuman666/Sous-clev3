@@ -4,13 +4,18 @@
 Pas de compte, pas de serveur, pas de pistage. Application web installable (PWA), qui fonctionne hors ligne.
 
 ## Fonctionnalités
-- Coffre chiffré **AES-256-GCM** (clé dérivée du mot de passe, jamais stockée) — œil pour voir ce qu'on tape
-- **Tickets de caisse** : partage un ticket (PDF, photo, texte) vers Sous Clé → l'appli reconnaît l'enseigne, la date, le total, propose les garanties et range la facture
-- Papiers (fiches de paie, contrats, factures…) avec lecture automatique des PDF numériques
-- **Photos et scans** lus sur le téléphone (OCR, option à installer)
-- **Assistant IA local** (option) : modèle téléchargé une fois, jamais d'envoi de tes données ; chaque action demande confirmation
-- Garanties (2 ans légale + commerciale), courrier de réclamation, véhicules, assurance habitation, budget
-- Recherche intelligente, export des échéances (.ics), sauvegarde export/import
+- Coffre chiffré **AES-256-GCM** (clé dérivée du mot de passe, jamais stockée), œil pour voir ce qu'on tape
+- **Tickets de caisse** : partage un ticket vers Sous Clé → enseigne, date, total, garanties proposées, facture rangée
+- Papiers avec lecture des PDF numériques et des **photos** (option installable en un clic)
+- **Garanties** (2 ans légale + commerciale), compteur de biens sous garantie, courrier de réclamation
+- **Budget** : reste à vivre, enveloppes (Noël, vacances…), prélèvements, droits (LEP), projet de crédit
+- **Famille** : anniversaires, idées de cadeaux, animaux
+- **Score de préparation**, badges, déblocage progressif des rubriques (désactivable)
+- **Corbeille** (30 jours), recherche intelligente, véhicules, assurance habitation
+- **Dossier à imprimer / PDF** (sinistre, location…) et **papiers chiffrés pour un proche**
+- Export agenda (.ics) avec rappels à 30 jours, 7 jours et 1 jour ; image « mon bilan » à partager
+- **Assistant IA local** (option) : Qwen 2.5 via wllama (comme l'appli Mémoire), téléchargé une fois ; chaque action demande confirmation
+- Sécurité : CSP stricte, verrouillage automatique, aucune requête réseau hors téléchargement des options
 
 ## Déploiement (GitHub Pages)
 1. Créer un dépôt public et y déposer **tous les fichiers à la racine** 
@@ -19,7 +24,7 @@ Pas de compte, pas de serveur, pas de pistage. Application web installable (PWA)
 
 ## Options (dans Réglages, un clic chacune)
 - **Lecture des photos** (≈ 20 Mo) : téléchargée une fois, désinstallable par une case.
-- **Assistant IA** : choisis un modèle (≈ 0,8 à 1,8 Go), télécharge-le une fois, désinstalle-le d'une case.
+- **Assistant IA** : choisis un modèle (≈ 0,9 à 2,1 Go), télécharge-le une fois, désinstalle-le d'une case.
 Rien à ajouter à la main sur GitHub : l'appli télécharge ces modules elle-même.
 
 ## Limites connues

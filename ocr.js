@@ -1,6 +1,6 @@
 /* Lecture des photos et scans (OCR) 100 % locale, via Tesseract.js hébergé dans vendor/ocr/.
    Les fichiers sont ajoutés avec outils/installateur.html (voir README). */
-const abs=p=>new URL(p,location.href).href,BASE='./vendor/ocr/';
+const abs=p=>new URL(p,import.meta.url).href,BASE='./vendor/ocr/';
 export const dispo=async()=>(await import('./packs.js')).dispo('ocr');
 function charger(){return window.Tesseract?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src=BASE+'tesseract.min.js';s.onload=ok;s.onerror=()=>ko(new Error('tesseract.min.js introuvable'));document.head.append(s)})}
 /* réduit la photo (≈ 2000 px) et la passe en niveaux de gris contrastés : plus rapide et plus fiable sur un ticket */

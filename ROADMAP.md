@@ -1,7 +1,7 @@
 # Feuille de route — rendre Sous Clé indispensable
 
 ## Priorité 1 — le quotidien
-1. **Rappels dans l'agenda avec alarme** : ajouter des alertes (30 j / 7 j avant) dans l'export .ics.
+1. ~~Rappels dans l'agenda avec alarme~~ (fait en V4 : export .ics avec rappels).
 2. **Scan multi-pages + recadrage** (facture de 3 pages = un seul papier).
 3. **Tickets → budget** : catégoriser les courses (Lidl, etc.) et alimenter le reste à vivre.
 4. **Résiliations** : date limite de résiliation, tacite reconduction, lettre type prête à envoyer.

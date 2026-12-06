@@ -66,3 +66,22 @@ q{display:block;margin:6px 0;padding-left:9px;border-left:2px solid var(--ln);co
 .pbar{height:6px;border-radius:99px;background:var(--ln);overflow:hidden;margin:10px 0}
 .pbar>div{height:100%;width:0;border-radius:99px;background:var(--ac);transition:width .3s}
 .pbar[hidden]{display:none}
+/* ---- V4 ---- */
+nav button{font-size:.62rem;padding:9px 0 8px}
+.sc{display:flex;gap:14px;align-items:center}
+.score{flex:none;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) var(--p,0%),var(--ln) 0)}
+.score span{width:62px;height:62px;border-radius:50%;background:var(--pn);display:grid;place-items:center;font-weight:700}
+.bdgs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bdg{font-size:.78rem;padding:3px 10px;border-radius:99px;border:1px solid var(--ln);color:var(--mu);background:var(--pn)}
+.scanbox{position:relative;overflow:hidden;border-radius:var(--r);margin:10px 0 4px}
+.scanbox .prev{margin:0 auto}
+.scan-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 0,rgba(216,169,74,.45) 50%,transparent 100%);border-bottom:2px solid var(--ac);animation:scan 1.4s linear infinite}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.92);opacity:.4}100%{transform:scale(1);opacity:1}}
+.glow svg{animation:glow 1.2s ease-out}
+@keyframes glow{0%{filter:drop-shadow(0 0 0 rgba(216,169,74,0))}30%{filter:drop-shadow(0 0 12px rgba(216,169,74,.95))}100%{filter:drop-shadow(0 0 0 rgba(216,169,74,0))}}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;background:var(--pn);border:1px solid var(--ac);color:var(--tx);padding:10px 16px;border-radius:99px;font-size:.9rem;max-width:90vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.5);animation:pop .5s}
+.fam{display:flex;gap:12px;align-items:flex-start}.fic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:#0f212a}.fin{flex:1;min-width:0}.gift{margin-top:5px;color:var(--ac);font-size:.88rem}
+.pbar>div.full{background:var(--ok)}
+@media (prefers-reduced-motion:reduce){.scan-overlay,.pop,.glow svg,.toast{animation:none!important}}
